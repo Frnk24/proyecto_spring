@@ -1,0 +1,18 @@
+# docker-compose.yml (versión más moderna sin la línea 'version')
+services:
+  db:
+    image: mysql:8.0
+    container_name: mi_proyecto_mysql
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: secret
+      MYSQL_DATABASE: mi_proyecto_db
+      MYSQL_USER: user
+      MYSQL_PASSWORD: password
+    ports:
+      - "3308:3306" # <-- Usando el nuevo puerto
+    volumes:
+      - mysql_data:/var/lib/mysql
+
+volumes:
+  mysql_data:
